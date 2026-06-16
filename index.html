@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe AI & PvP</title>
+  <link rel="icon" type="image/x-icon" href="ASSETS/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="ASSETS/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="ASSETS/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="ASSETS/favicon-16x16.png">
+  <link rel="manifest" href="ASSETS/site.webmanifest">
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Canvas Confetti (Local) -->
+  <script src="ASSETS/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <button id="menuToggle">☰ Menu</button>
+
+  <div class="navbar" id="navbar">
+    <button id="toggleTheme">Toggle Theme</button>
+    <button id="toggleAiBtn">AI: ON</button>
+    <button id="togglePvPBtn">PvP: OFF</button>
+    <button id="toggleEndlessBtn">Endless: OFF</button>
+    <select id="difficulty" aria-label="Difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+    <select id="gridSize" aria-label="Grid Size">
+      <option value="3">3x3</option>
+      <option value="4">4x4</option>
+      <option value="5">5x5</option>
+    </select>
+
+    <label class="field-label" for="fpsSelect">Refresh Rate (FPS)</label>
+    <select id="fpsSelect" aria-label="Refresh Rate">
+      <option value="60">60 FPS</option>
+      <option value="75">75 FPS</option>
+      <option value="90">90 FPS</option>
+      <option value="120">120 FPS</option>
+      <option value="144">144 FPS</option>
+    </select>
+
+    <!-- Customization controls: file inputs stay hidden so buttons can open the native picker. -->
+    <div class="menu-section" aria-label="Customization">
+      <h2>Customization</h2>
+
+      <input id="backgroundUpload" class="file-input" type="file" accept="image/png,image/jpeg,image/jpg,image/webp">
+      <button id="uploadBackgroundBtn" type="button">Upload Background</button>
+      <button id="resetBackgroundBtn" type="button">Reset Background</button>
+
+      <input id="xImageUpload" class="file-input" type="file" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml">
+      <button id="uploadXImageBtn" type="button">Upload X Image</button>
+
+      <input id="oImageUpload" class="file-input" type="file" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml">
+      <button id="uploadOImageBtn" type="button">Upload O Image</button>
+
+      <label class="field-label" for="xMarkPreset">Player X Mark</label>
+      <select id="xMarkPreset" aria-label="Player X Mark">
+        <option value="X">X</option>
+        <option value="O">O</option>
+        <option value="❤️">❤️</option>
+        <option value="💔">💔</option>
+        <option value="⭐">⭐</option>
+        <option value="🌙">🌙</option>
+        <option value="☀️">☀️</option>
+        <option value="🔥">🔥</option>
+        <option value="⚡">⚡</option>
+        <option value="🍀">🍀</option>
+        <option value="👑">👑</option>
+        <option value="🐱">🐱</option>
+        <option value="🐶">🐶</option>
+        <option value="🚀">🚀</option>
+        <option value="🎮">🎮</option>
+        <option value="💎">💎</option>
+        <option value="🎯">🎯</option>
+      </select>
+
+      <label class="field-label" for="oMarkPreset">Player O Mark</label>
+      <select id="oMarkPreset" aria-label="Player O Mark">
+        <option value="O">O</option>
+        <option value="X">X</option>
+        <option value="❤️">❤️</option>
+        <option value="💔">💔</option>
+        <option value="⭐">⭐</option>
+        <option value="🌙">🌙</option>
+        <option value="☀️">☀️</option>
+        <option value="🔥">🔥</option>
+        <option value="⚡">⚡</option>
+        <option value="🍀">🍀</option>
+        <option value="👑">👑</option>
+        <option value="🐱">🐱</option>
+        <option value="🐶">🐶</option>
+        <option value="🚀">🚀</option>
+        <option value="🎮">🎮</option>
+        <option value="💎">💎</option>
+        <option value="🎯">🎯</option>
+      </select>
+    </div>
+  </div>
+
+  <h1>Tic Tac Toe</h1>
+  <div id="status"></div>
+
+  <div id="board"></div>
+
+  <div class="score-panel">
+    <div class="scoreboard">
+      <div class="score-box">Player X: <span id="playerXScore">0</span></div>
+      <div class="score-box">Player O: <span id="playerOScore">0</span></div>
+      <div class="score-box">AI: <span id="aiScore">0</span></div>
+    </div>
+    <div class="game-actions" aria-label="Game actions">
+      <button id="restartBtn">Restart</button>
+      <button id="newGameBtn">New Game</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

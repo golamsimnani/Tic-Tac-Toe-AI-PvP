@@ -1,0 +1,418 @@
+:root {
+  --bg-light: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+  --bg-dark: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  --glass-bg-light: rgba(255, 255, 255, 0.4);
+  --glass-bg-dark: rgba(255, 255, 255, 0.05);
+  --glass-border-light: rgba(255, 255, 255, 0.5);
+  --glass-border-dark: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  --text-light: #2d3436;
+  --text-dark: #f5f6fa;
+  --accent-light: #6c5ce7;
+  --accent-dark: #00d2d3;
+  --x-color-light: #ff7675;
+  --x-color-dark: #ff4757;
+  --o-color-light: #0984e3;
+  --o-color-dark: #1e90ff;
+  --grid-size: 3;
+  --board-gap: 12px;
+  --cell-radius: 20px;
+  --mark-size: 4.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Outfit', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: all 0.5s ease;
+  padding: clamp(32px, 6vh, 60px) 16px 24px;
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Custom background: applied when a user uploads a background image. */
+body.custom-background {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+h1 {
+  margin: 10px 0;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+#status {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  min-height: 28px;
+}
+
+/* Navbar Toggle Button */
+#menuToggle {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  min-width: 90px;
+  text-align: center;
+  border: 1px solid var(--glass-border-light);
+  border-radius: 12px;
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(10px);
+  color: var(--text-light);
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s ease;
+}
+
+body.dark #menuToggle {
+  background: var(--glass-bg-dark);
+  border-color: var(--glass-border-dark);
+  color: var(--text-dark);
+}
+
+#menuToggle:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.7);
+}
+body.dark #menuToggle:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 65px;
+  left: 15px;
+  width: min(260px, calc(100vw - 30px));
+  max-height: calc(100vh - 85px);
+  overflow-y: auto;
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border-light);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 15;
+  transform: translateX(-150%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+
+body.dark .navbar {
+  background: var(--glass-bg-dark);
+  border-color: var(--glass-border-dark);
+}
+
+.navbar.show {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Buttons inside Navbar */
+button, select {
+  padding: 10px 16px;
+  border: 1px solid var(--glass-border-light);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.5);
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+body.dark button, body.dark select {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--glass-border-dark);
+  color: var(--text-dark);
+}
+
+button:hover, select:hover {
+  transform: scale(1.05);
+  background: var(--accent-light);
+  color: white;
+  border-color: var(--accent-light);
+}
+
+body.dark button:hover, body.dark select:hover {
+  background: var(--accent-dark);
+  color: #000;
+  border-color: var(--accent-dark);
+}
+
+/* Customization menu: groups upload buttons and preset dropdowns without changing the old controls. */
+.menu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-border-light);
+}
+
+body.dark .menu-section {
+  border-top-color: var(--glass-border-dark);
+}
+
+.menu-section h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.field-label {
+  margin-bottom: -6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.file-input {
+  display: none;
+}
+
+/* Board */
+#board {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size, 3), 1fr);
+  gap: var(--board-gap);
+  margin: clamp(18px, 3vh, 30px) 0 20px;
+  width: clamp(240px, min(90vw, calc(100svh - 285px)), 420px);
+}
+
+/* Cells */
+.cell {
+  aspect-ratio: 1 / 1; 
+  width: 100%;       
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--cell-radius);
+  font-size: var(--mark-size); 
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  color: var(--text-light);
+}
+
+body.dark .cell {
+  background: var(--glass-bg-dark);
+  border-color: var(--glass-border-dark);
+  color: var(--text-dark);
+}
+
+/* Hover effects */
+.cell:hover:empty {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+}
+
+body.dark .cell:hover:empty {
+  background: rgba(255,255,255,0.15);
+}
+
+.cell:not(:empty) {
+  cursor: default;
+}
+
+/* Mark renderer: spans handle text/emoji, images preserve aspect ratio and transparency. */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  max-width: 86%;
+  max-height: 86%;
+  pointer-events: none;
+}
+
+.mark-image {
+  display: block;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Markers styling (via data attribute set in JS) */
+.cell[data-value="X"] {
+  color: var(--x-color-light);
+  text-shadow: 0 0 15px rgba(255, 118, 117, 0.4);
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+body.dark .cell[data-value="X"] {
+  color: var(--x-color-dark);
+  text-shadow: 0 0 20px rgba(255, 71, 87, 0.8);
+}
+
+.cell[data-value="O"] {
+  color: var(--o-color-light);
+  text-shadow: 0 0 15px rgba(9, 132, 227, 0.4);
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+body.dark .cell[data-value="O"] {
+  color: var(--o-color-dark);
+  text-shadow: 0 0 20px rgba(30, 144, 255, 0.8);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Scoreboard */
+.score-panel {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.game-actions {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.game-actions button {
+  min-width: 118px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.score-box {
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border-light);
+  box-shadow: var(--glass-shadow);
+  padding: 12px 24px;
+  border-radius: 16px;
+  text-align: center;
+  min-width: 120px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+body.dark .score-box {
+  background: var(--glass-bg-dark);
+  border-color: var(--glass-border-dark);
+}
+
+.score-box span {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-top: 5px;
+}
+
+@media (max-width: 760px) {
+  .score-panel,
+  .scoreboard {
+    width: min(100%, 420px);
+  }
+
+  .scoreboard,
+  .game-actions {
+    width: 100%;
+  }
+
+  .score-box {
+    flex: 1 1 120px;
+  }
+
+  .game-actions button {
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .navbar {
+    left: 10px;
+    width: min(250px, calc(100vw - 20px));
+  }
+
+  #board {
+    width: min(94vw, calc(100svh - 300px), 420px);
+  }
+}
+
+/* Winner & Draw Effects */
+.winner {
+  background: rgba(76, 175, 80, 0.2) !important;
+  border-color: #4CAF50 !important;
+  box-shadow: 0 0 20px rgba(76, 175, 80, 0.5) !important;
+  z-index: 2;
+  animation: pulseWin 1.5s infinite forwards !important;
+}
+
+body.dark .winner {
+  background: rgba(76, 175, 80, 0.4) !important;
+  box-shadow: 0 0 30px rgba(76, 175, 80, 0.8) !important;
+}
+
+@keyframes pulseWin {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.draw {
+  opacity: 0.5;
+  filter: grayscale(100%);
+  transform: scale(0.95);
+}
+
+.fade-out {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
